@@ -20,6 +20,9 @@ body {
     font-family: Arial, sans-serif;
     overflow-x: hidden;
 }
+    <audio id="bgMusic" loop>
+    <source src="music/celebration.mp3" type="audio/mpeg">
+</audio>
 
 #sky {
     position: fixed;
@@ -365,6 +368,7 @@ function launchFireworks() {
         });
     }
 }
+    
 
 function animate(time) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -397,6 +401,11 @@ function animate(time) {
 }
 
 requestAnimationFrame(animate);
+    const bgMusic = document.getElementById("bgMusic");
+
+function openCard() {
+    bgMusic.play();
+}
 
 </script>
 </body>
