@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 - Tanisha</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #050b20;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+#sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.aurora {
+    position: fixed;
+    inset: -30%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 30% 30%,
+      rgba(40, 220, 180, .25), transparent 45%),
+      radial-gradient(ellipse at 70% 40%,
+      rgba(100, 70, 220, .25), transparent 45%),
+      radial-gradient(ellipse at 50% 70%,
+      rgba(220, 160, 70, .12), transparent 45%);
+    filter: blur(35px);
+    animation: aurora 12s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+    from { transform: translate(-5%, -3%) rotate(0deg); }
+    to { transform: translate(5%, 3%) rotate(12deg); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 85px 22px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.music-btn {
+    position: fixed;
+    z-index: 5;
+    top: 18px;
+    right: 15px;
+    padding: 12px 17px;
+    border-radius: 30px;
+    border: 1px solid #ffffff55;
+    background: #ffffff18;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.eyebrow {
+    color: #f7dc9a;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #ffe19a;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 10vw, 65px);
+    line-height: 1.12;
+    text-shadow: 0 0 25px #f5b94a66;
+    margin-bottom: 28px;
+}
+
+p {
+    color: #eeeaf6;
+    font-size: 17px;
+    line-height: 1.85;
+    margin-bottom: 20px;
+}
+
+.love {
+    color: #ffe09a;
+    font-size: 18px;
+}
+
+button.main-btn {
+    margin-top: 25px;
+    padding: 18px 35px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(120deg, #ffe7a4, #d99b38);
+    color: #21172a;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 30px #e9b64c55;
+    transition: .3s;
+}
+
+button.main-btn:active {
+    transform: scale(.95);
+}
+
+#surprise {
+    display: none;
+    animation: reveal 1.5s ease forwards;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.signature {
+    margin-top: 55px;
+    color: #aaa5b5;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 90px 22px 35px;
+    }
+
+    p {
+        font-size: 15px;
+    }
+
+    button.main-btn {
+        padding: 16px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+<canvas id="sky"></canvas>
+
+<button class="music-btn" id="musicToggle">
+    ♫ Music: Off
+</button>
+
+<audio id="introMusic" loop preload="auto">
+    <source src="music/intro.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="celebrationMusic" loop preload="auto">
+    <source src="music/celebration.mp3" type="audio/mpeg">
+</audio>
+
+<main class="container">
+
+    <section id="opening">
+        <div class="eyebrow">A LITTLE MAGIC FOR YOU</div>
+
+        <h1>
+            Something<br>
+            Special<br>
+            Is Waiting ✨
+        </h1>
+
+        <p>
+            A little surprise, made with love,
+            just for someone wonderful.
+        </p>
+
+        <button class="main-btn" id="openCard">
+            OPEN YOUR SURPRISE ✨
+        </button>
+    </section>
+
+    <section id="surprise" class="hidden">
+
+        <div class="eyebrow">
+            TO MY DEAR SISTER 💖
+        </div>
+
+        <h1>
+            Happy New Year<br>
+            2027, Tanisha! 🎆
+        </h1>
+
+        <p>
+            Dear Tanisha,
+        </p>
+
+        <p>
+            May this new year fill your life with
+            endless happiness, beautiful memories,
+            good health and countless reasons to smile.
+        </p>
+
+        <p>
+            May your dreams become reality,
+            your heart stay peaceful, and every
+            new chapter bring something wonderful.
+        </p>
+
+        <p>
+            Keep shining, keep smiling and never
+            stop being the amazing person you are.
+        </p>
+
+        <p class="love">
+            Wishing you a magical year ahead! ❤️
+        </p>
+
+        <button class="main-btn" id="replay">
+            WATCH THE MAGIC AGAIN ✨
+        </button>
+
+    </section>
+
+    <div class="signature">
+        MADE WITH ❤️ AND BEST WISHES
+    </div>
+
+</main>
+
+<script>
+// Music controls
+const introMusic = document.getElementById("introMusic");
+const celebrationMusic =
+    document.getElementById("celebrationMusic");
+
+const musicToggle = document.getElementById("musicToggle");
+
+let musicEnabled = false;
+
+async function startIntro() {
+    try {
+        await introMusic.play();
+        musicEnabled = true;
+        updateMusicButton();
+    } catch (error) {
+        console.log("Intro music needs user interaction.");
+    }
+}
+
+function updateMusicButton() {
+    musicToggle.textContent =
+        musicEnabled ? "♫ Music: On" : "♫ Music: Off";
+}
+
+musicToggle.addEventListener("click", async () => {
+    musicEnabled = !musicEnabled;
+
+    if (musicEnabled) {
+        const activeMusic =
+            document.getElementById("surprise").style.display === "block"
+            ? celebrationMusic : introMusic;
+
+        try {
+            await activeMusic.play();
+        } catch (error) {
+            musicEnabled = false;
+        }
+    } else {
+        introMusic.pause();
+        celebrationMusic.pause();
+    }
+
+    updateMusicButton();
+});
+
+// Open surprise
+const openCard = document.getElementById("openCard");
+
+openCard.addEventListener("click", async () => {
+
+    document.getElementById("opening").style.display = "none";
+
+    document.getElementById("surprise").style.display = "block";
+
+    introMusic.pause();
+    introMusic.currentTime = 0;
+
+    if (musicEnabled) {
+        try {
+            await celebrationMusic.play();
+        } catch (error) {
+            musicEnabled = false;
+            updateMusicButton();
+        }
+    }
+
+    launchFireworks();
+});
+
+// Replay
+document.getElementById("replay").addEventListener("click", () => {
+    document.getElementById("surprise").style.display = "none";
+    document.getElementById("opening").style.display = "block";
+
+    celebrationMusic.pause();
+    celebrationMusic.currentTime = 0;
+
+    if (musicEnabled) {
+        introMusic.play().catch(() => {});
+    }
+});
+
+// Fireworks canvas
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let lastLaunch = 0;
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+function launchFireworks() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * .55 + 40;
+
+    for (let i = 0; i < 65; i++) {
+        const angle = Math.PI * 2 * Math.random();
+        const speed = 1 + Math.random() * 4;
+
+        particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 100,
+            radius: Math.random() * 2 + 1
+        });
+    }
+}
+
+function animate(time) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (time - lastLaunch > 850) {
+        launchFireworks();
+        lastLaunch = time;
+    }
+
+    particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .015;
+        p.life -= 1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
+        ctx.fillStyle =
+            `rgba(255, ${170 + Math.random() * 70}, 80, ${p.life / 100})`;
+
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(index, 1);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
+
+</script>
+</body>
+</html>
